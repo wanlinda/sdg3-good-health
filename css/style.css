@@ -1,0 +1,1066 @@
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    color: #2b2927;
+    font-family: 'Nunito', system-ui, sans-serif;
+    background: linear-gradient(-45deg, #e7dac4, #d4e6c5, #f7dfca, #cde5eb);
+    background-size: 360% 360%;
+    animation: outerSkyShift 16s ease infinite;
+}
+
+@keyframes outerSkyShift {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+    border: 0;
+    background: none;
+    padding: 0;
+}
+
+button:focus-visible {
+    outline: 3px solid #2b7a8c;
+    outline-offset: 2px;
+}
+
+/* Floating Audio/Help Mini Pill */
+.util-bar {
+    position: fixed;
+    top: 10px;
+    right: 12px;
+    z-index: 50;
+    display: flex;
+    gap: 6px;
+    align-items: center;
+}
+
+.util-pill,
+.util-btn {
+    background: rgba(255, 250, 240, 0.94);
+    border: 2px solid #7d5738;
+    color: #4a301d;
+    border-radius: 999px;
+    padding: 4px 11px;
+    font-size: 12px;
+    font-weight: 800;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+    transition: transform .15s;
+}
+
+.util-btn:hover {
+    background: #fff;
+    transform: translateY(-1px);
+}
+
+/* Centered Proportional 1280x720 Viewport with Soft Ambient Glow */
+.viewport {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.viewport::before,
+.viewport::after {
+    content: "";
+    position: fixed;
+    width: 560px;
+    height: 560px;
+    border-radius: 50%;
+    filter: blur(75px);
+    opacity: 0.55;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.viewport::before {
+    background: #ffd982;
+    top: -140px;
+    left: -110px;
+    animation: auraFloat 14s ease-in-out infinite alternate;
+}
+
+.viewport::after {
+    background: #8fd1af;
+    bottom: -150px;
+    right: -110px;
+    animation: auraFloat 17s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes auraFloat {
+    from {
+        transform: translate(0, 0) scale(1);
+    }
+
+    to {
+        transform: translate(85px, 55px) scale(1.16);
+    }
+}
+
+.stage-scaler {
+    position: relative;
+    z-index: 1;
+    width: 1280px;
+    height: 720px;
+    transform-origin: center center;
+    flex: none;
+}
+
+.stage {
+    position: relative;
+    width: 1280px;
+    height: 720px;
+    background: #fbf5ea;
+    overflow: hidden;
+    border-radius: 10px;
+    box-shadow: 0 22px 60px rgba(48, 36, 22, 0.28);
+}
+
+.stage:focus {
+    outline: none;
+}
+
+/* Slide Host (transparent, no z-index so child z1..z20 layer around #live-bg) */
+.slide-host {
+    position: absolute;
+    inset: 0;
+    width: 1280px;
+    height: 720px;
+}
+
+.slide-enter {
+    animation: slideFadeIn 0.36s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes slideFadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+/* Staggered Pop-In Animation for Cards & Pills */
+.pop-in {
+    animation: cardPopIn 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardPopIn {
+    from {
+        opacity: 0;
+        translate: 0 20px;
+        scale: 0.96;
+    }
+
+    to {
+        opacity: 1;
+        translate: 0 0;
+        scale: 1;
+    }
+}
+
+/* =========================================================
+   CONTINUOUS LIVE BACKGROUND LAYER (#live-bg)
+   ========================================================= */
+.live-layer {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+    overflow: hidden;
+}
+
+.live-sunrays {
+    position: absolute;
+    top: -150px;
+    right: -110px;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: repeating-conic-gradient(from 0deg,
+            rgba(255, 214, 102, 0.16) 0deg 12deg,
+            transparent 12deg 24deg);
+    -webkit-mask-image: radial-gradient(circle, #000 18%, transparent 72%);
+    mask-image: radial-gradient(circle, #000 18%, transparent 72%);
+    animation: sunRaysSpin 48s linear infinite;
+}
+
+@keyframes sunRaysSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.live-sun {
+    position: absolute;
+    top: -50px;
+    right: 45px;
+    width: 210px;
+    height: 210px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 222, 120, .72) 0%, rgba(255, 222, 120, .24) 48%, transparent 74%);
+    animation: liveSunPulse 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes liveSunPulse {
+    from {
+        transform: scale(0.92);
+        opacity: 0.78;
+    }
+
+    to {
+        transform: scale(1.16);
+        opacity: 1;
+    }
+}
+
+.live-cloud {
+    position: absolute;
+    left: -260px;
+    opacity: 0.78;
+    filter: drop-shadow(0 4px 10px rgba(170, 140, 110, 0.08));
+    animation: liveCloudDrift linear infinite;
+}
+
+@keyframes liveCloudDrift {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(1660px);
+    }
+}
+
+.live-bird {
+    position: absolute;
+    left: -90px;
+    opacity: 0.62;
+    animation: liveBirdFly linear infinite;
+}
+
+.live-bird .wing-l {
+    transform-box: fill-box;
+    transform-origin: 100% 80%;
+    animation: birdFlapL 0.48s ease-in-out infinite alternate;
+}
+
+.live-bird .wing-r {
+    transform-box: fill-box;
+    transform-origin: 0% 80%;
+    animation: birdFlapR 0.48s ease-in-out infinite alternate;
+}
+
+@keyframes birdFlapL {
+    from {
+        transform: rotate(-16deg);
+    }
+
+    to {
+        transform: rotate(22deg);
+    }
+}
+
+@keyframes birdFlapR {
+    from {
+        transform: rotate(16deg);
+    }
+
+    to {
+        transform: rotate(-22deg);
+    }
+}
+
+@keyframes liveBirdFly {
+    0% {
+        transform: translate(0, 0);
+    }
+
+    25% {
+        transform: translate(350px, -22px);
+    }
+
+    50% {
+        transform: translate(700px, 12px);
+    }
+
+    75% {
+        transform: translate(1060px, -18px);
+    }
+
+    100% {
+        transform: translate(1450px, 6px);
+    }
+}
+
+.live-butterfly {
+    position: absolute;
+    opacity: 0.85;
+    animation: liveButterflyPath ease-in-out infinite;
+}
+
+.live-butterfly svg {
+    animation: liveWingBeat 0.32s ease-in-out infinite alternate;
+}
+
+@keyframes liveButterflyPath {
+
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(-8deg);
+    }
+
+    25% {
+        transform: translate(115px, -54px) rotate(10deg);
+    }
+
+    50% {
+        transform: translate(210px, 16px) rotate(-10deg);
+    }
+
+    75% {
+        transform: translate(95px, 58px) rotate(12deg);
+    }
+}
+
+@keyframes liveWingBeat {
+    from {
+        transform: scaleX(1);
+    }
+
+    to {
+        transform: scaleX(0.45);
+    }
+}
+
+.live-leaf {
+    position: absolute;
+    top: -60px;
+    opacity: 0.56;
+    animation: liveLeafFall linear infinite;
+}
+
+@keyframes liveLeafFall {
+    0% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    33% {
+        transform: translate(65px, 260px) rotate(130deg);
+    }
+
+    66% {
+        transform: translate(-45px, 530px) rotate(250deg);
+    }
+
+    100% {
+        transform: translate(25px, 820px) rotate(380deg);
+    }
+}
+
+.live-mote {
+    position: absolute;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(255, 212, 98, 0.92) 0%, rgba(255, 212, 98, 0) 72%);
+    animation: liveMoteRise ease-in-out infinite;
+}
+
+@keyframes liveMoteRise {
+    0% {
+        transform: translateY(0) scale(0.75);
+        opacity: 0;
+    }
+
+    30% {
+        opacity: 0.85;
+    }
+
+    70% {
+        opacity: 0.75;
+    }
+
+    100% {
+        transform: translateY(-160px) scale(1.35);
+        opacity: 0;
+    }
+}
+
+.live-grass {
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    padding: 0 215px;
+    opacity: 0.52;
+}
+
+.live-grass svg {
+    transform-origin: 50% 100%;
+    animation: grassSway 3.6s ease-in-out infinite alternate;
+}
+
+.live-grass svg:nth-child(even) {
+    animation-delay: -1.8s;
+}
+
+@keyframes grassSway {
+    from {
+        transform: rotate(-6deg);
+    }
+
+    to {
+        transform: rotate(6deg);
+    }
+}
+
+/* Interactive Click Burst Particles */
+.click-spark {
+    position: absolute;
+    pointer-events: none;
+    z-index: 30;
+    animation: sparkFly 0.72s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes sparkFly {
+    0% {
+        transform: translate(0, 0) scale(0.6) rotate(0deg);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(var(--tx), var(--ty)) scale(1.15) rotate(var(--rot));
+        opacity: 0;
+    }
+}
+
+/* =========================================================
+   AMBIENT MOTION ON EXISTING PDF ELEMENTS
+   ========================================================= */
+/* Corner Leaves Sway */
+.slide-host>div[style*="-8px"] svg {
+    transform-origin: 15% 15%;
+    animation: cornerLeafSway 5.5s ease-in-out infinite alternate;
+}
+
+@keyframes cornerLeafSway {
+    from {
+        transform: rotate(-2.5deg);
+    }
+
+    to {
+        transform: rotate(3deg);
+    }
+}
+
+/* Page 1 Globe Gentle Float */
+.slide-host>div[style*="430px"] svg {
+    animation: gentleFloat 5s ease-in-out infinite alternate;
+}
+
+@keyframes gentleFloat {
+    from {
+        transform: translateY(-5px);
+    }
+
+    to {
+        transform: translateY(6px);
+    }
+}
+
+/* Page 13 Yellow Circles Alternating Wave Bob */
+.uhc-circle:nth-child(odd) .uhc-ring {
+    animation: gentleFloat 3.6s ease-in-out infinite alternate;
+}
+
+.uhc-circle:nth-child(even) .uhc-ring {
+    animation: gentleFloat 3.6s ease-in-out infinite alternate-reverse;
+}
+
+/* Page 3 Floating Card Icons */
+.kraft-card>.abs svg {
+    animation: iconBob 3.4s ease-in-out infinite alternate;
+}
+
+@keyframes iconBob {
+    from {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    to {
+        transform: translateY(-5px) rotate(2deg);
+    }
+}
+
+/* Page 23 Central Hub Glow Pulse */
+#ach-hub {
+    animation: hubGlow 4.2s ease-in-out infinite alternate;
+}
+
+@keyframes hubGlow {
+    from {
+        box-shadow: 0 10px 26px rgba(34, 92, 115, .22);
+    }
+
+    to {
+        box-shadow: 0 12px 36px rgba(43, 122, 140, .42), 0 0 0 8px rgba(255, 255, 255, .35);
+    }
+}
+
+/* Absolute Canvas Helpers */
+.abs {
+    position: absolute;
+}
+
+.z1 {
+    z-index: 1;
+}
+
+.z2 {
+    z-index: 2;
+}
+
+.z3 {
+    z-index: 3;
+}
+
+.z4 {
+    z-index: 4;
+}
+
+.z5 {
+    z-index: 5;
+}
+
+.pe-none {
+    pointer-events: none;
+}
+
+/* Fonts matching PDF */
+.f-display {
+    font-family: 'Lilita One', 'Fredoka', sans-serif;
+}
+
+.f-round {
+    font-family: 'Fredoka', sans-serif;
+}
+
+.f-pixel {
+    font-family: 'Pixelify Sans', 'Silkscreen', monospace;
+}
+
+.f-silk {
+    font-family: 'Silkscreen', monospace;
+}
+
+.f-body {
+    font-family: 'Nunito', sans-serif;
+}
+
+/* Soft Cream Clouds Backdrop */
+.bg-cream-clouds {
+    background:
+        radial-gradient(ellipse 170px 75px at 90px 140px, #f6e2cf 98%, transparent 100%),
+        radial-gradient(ellipse 140px 60px at 180px 135px, #f6e2cf 98%, transparent 100%),
+        radial-gradient(ellipse 180px 75px at 1110px 115px, #f6e2cf 98%, transparent 100%),
+        radial-gradient(ellipse 130px 60px at 1010px 125px, #f6e2cf 98%, transparent 100%),
+        #fbf5ea;
+}
+
+/* Pixel START Button (Page 1) with Inviting Pulse + Sheen */
+.pixel-start {
+    position: absolute;
+    left: 516px;
+    top: 492px;
+    width: 248px;
+    height: 92px;
+    background: #679948;
+    color: #fff;
+    font-family: 'Silkscreen', monospace;
+    font-size: 40px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    border: 5px solid #353f34;
+    box-shadow:
+        inset 0 6px 0 #8cc169,
+        inset 0 -6px 0 #4a7232,
+        0 5px 0 #2b332a;
+    display: grid;
+    place-items: center;
+    z-index: 6;
+    overflow: hidden;
+    animation: startPulse 2.2s ease-in-out infinite;
+}
+
+.pixel-start::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -90%;
+    width: 55%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .45), transparent);
+    animation: sheenSweep 3.8s ease-in-out infinite;
+}
+
+@keyframes startPulse {
+
+    0%,
+    100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.045);
+    }
+}
+
+@keyframes sheenSweep {
+
+    0%,
+    60% {
+        left: -90%;
+    }
+
+    100% {
+        left: 140%;
+    }
+}
+
+.pixel-start:hover {
+    background: #73aa51;
+    animation: none;
+    transform: translateY(-3px) scale(1.04);
+}
+
+/* Hanging Orange Board with Gentle Pendulum Sway */
+.hang-board {
+    position: relative;
+    z-index: 3;
+    background: #ea975b;
+    border: 2.5px solid #2b1d14;
+    box-shadow: 7px 0 0 #1f1916;
+    color: #4a2813;
+    text-align: center;
+    padding: 16px 34px;
+    transform-origin: 50% 0%;
+    animation: hangSway 6.5s ease-in-out infinite alternate;
+}
+
+@keyframes hangSway {
+    from {
+        transform: rotate(-0.7deg);
+    }
+
+    to {
+        transform: rotate(0.7deg);
+    }
+}
+
+.hang-board .ring-l,
+.hang-board .ring-r {
+    position: absolute;
+    top: -14px;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    border: 3px solid #161616;
+    background: conic-gradient(from 135deg, #fff 0 180deg, #df8548 180deg 360deg);
+}
+
+.hang-board .ring-l {
+    left: 26px;
+}
+
+.hang-board .ring-r {
+    right: 44px;
+}
+
+.hang-board .str-l,
+.hang-board .str-r {
+    position: absolute;
+    top: -42px;
+    width: 2.5px;
+    height: 42px;
+    background: #161616;
+}
+
+.hang-board .str-l {
+    left: 40px;
+}
+
+.hang-board .str-r {
+    right: 58px;
+}
+
+/* Kraft Tan Cards (Page 3 & Wheel) */
+.kraft-card {
+    position: absolute;
+    z-index: 3;
+    width: 316px;
+    height: 158px;
+    background: #d3a888;
+    border: 2.5px solid #4e3120;
+    border-radius: 4px;
+    box-shadow: 6px 6px 0 #c59777, 8px 8px 0 #4e3120;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 18px;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 23px;
+    font-weight: 700;
+    color: #161412;
+    transition: transform 0.16s, box-shadow 0.16s;
+}
+
+.kraft-card:hover {
+    transform: translate(-3px, -5px);
+    box-shadow: 10px 11px 0 #c59777, 12px 13px 0 #4e3120;
+}
+
+.kraft-card::after {
+    content: "";
+    position: absolute;
+    right: 18px;
+    bottom: 12px;
+    width: 44px;
+    height: 2px;
+    background: #61412d;
+    box-shadow: -12px 0 0 #d3a888, -18px 0 0 #61412d;
+}
+
+/* Glossy 3D Target Buttons (Page 4) */
+.gloss-pill {
+    position: absolute;
+    width: 176px;
+    height: 124px;
+    border: 4px solid #151515;
+    border-radius: 28px;
+    font-family: 'Lilita One', 'Fredoka', sans-serif;
+    font-size: 24px;
+    color: #fff;
+    letter-spacing: 0.5px;
+    text-shadow:
+        -2px -2px 0 #151515, 2px -2px 0 #151515,
+        -2px 2px 0 #151515, 2px 2px 0 #151515,
+        0 2px 0 #151515;
+    box-shadow: inset 0 -10px 0 rgba(0, 0, 0, 0.22), 0 6px 0 rgba(0, 0, 0, 0.28);
+    transition: transform 0.16s;
+}
+
+.gloss-pill::before {
+    content: "";
+    position: absolute;
+    top: 10px;
+    left: 18px;
+    width: 46px;
+    height: 9px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.gloss-pill:hover {
+    transform: translateY(-6px) scale(1.05);
+}
+
+/* Page 5 Bevel Objective Cards */
+.bevel-obj {
+    position: absolute;
+    width: 416px;
+    height: 224px;
+    background: #fff;
+    border-radius: 34px;
+    border: 8px solid #d4dbf7;
+    box-shadow:
+        inset 0 0 0 2px #f2d9d9,
+        0 8px 18px rgba(72, 82, 130, 0.16);
+    padding: 28px 34px;
+    text-align: center;
+}
+
+.bevel-obj::before {
+    content: "";
+    position: absolute;
+    top: -19px;
+    right: 36px;
+    width: 54px;
+    height: 12px;
+    background: #abb5ef;
+    border-radius: 8px 8px 0 0;
+}
+
+.bevel-obj::after {
+    content: "";
+    position: absolute;
+    bottom: -14px;
+    right: 48px;
+    width: 34px;
+    height: 7px;
+    background: #abb5ef;
+    border-radius: 0 0 6px 6px;
+}
+
+/* Page 13 Yellow Dashed Wave Circles */
+.uhc-circle {
+    position: absolute;
+    width: 176px;
+    text-align: center;
+}
+
+.uhc-ring {
+    width: 162px;
+    height: 162px;
+    border-radius: 50%;
+    background: #fff29c;
+    border: 6px dashed #fff;
+    box-shadow: 0 0 0 5px #fff29c, 0 6px 14px rgba(0, 0, 0, .08);
+    margin: 0 auto 10px;
+    display: grid;
+    place-items: center;
+}
+
+/* Graph Paper (Page 14) */
+.graph-paper {
+    background-color: #fffaf5;
+    background-image:
+        linear-gradient(#efe1e1 1px, transparent 1px),
+        linear-gradient(90deg, #efe1e1 1px, transparent 1px);
+    background-size: 16px 16px;
+    border: 6px solid #e7b5b5;
+    border-radius: 22px;
+}
+
+/* Gold Quiz / Game Buttons with Animated Gloss Sweep */
+.gold-btn {
+    position: relative;
+    overflow: hidden;
+    width: 248px;
+    height: 72px;
+    border-radius: 999px;
+    background: linear-gradient(180deg, #ffe963 0%, #f5b412 100%);
+    border: 3px solid #9e6508;
+    box-shadow: 0 5px 0 #8a5706, inset 0 4px 0 rgba(255, 255, 255, .75);
+    color: #5b3107;
+    font-family: 'Fredoka', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.25;
+    text-decoration: underline;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: transform .15s;
+}
+
+.gold-btn::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -80%;
+    width: 45%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, .55), transparent);
+    animation: sheenSweep 4.5s ease-in-out infinite;
+}
+
+.gold-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+}
+
+/* Wooden Navigation Planks */
+.wood-plank {
+    position: absolute;
+    bottom: -2px;
+    height: 58px;
+    min-width: 196px;
+    padding: 6px 24px 10px;
+    background:
+        repeating-linear-gradient(180deg, rgba(255, 255, 255, .06) 0 4px, rgba(0, 0, 0, .06) 4px 8px),
+        linear-gradient(180deg, #bd8f64 0%, #996d45 100%);
+    border: 3.5px solid #6b492c;
+    border-radius: 8px 8px 0 0;
+    color: #f6e7c8;
+    font-family: 'Lilita One', 'Fredoka', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 0 #4f341d;
+    box-shadow: 0 -2px 8px rgba(0, 0, 0, .18);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    z-index: 20;
+    transition: transform 0.14s, filter 0.14s;
+}
+
+.wood-plank:hover {
+    filter: brightness(1.07);
+    transform: translateY(-3px);
+}
+
+.wood-back {
+    left: 26px;
+}
+
+.wood-home {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.wood-home:hover {
+    transform: translate(-50%, -3px);
+}
+
+.wood-next {
+    right: 26px;
+}
+
+.wood-plank .sprout {
+    position: absolute;
+    top: -15px;
+    right: 16px;
+    pointer-events: none;
+    transform-origin: 50% 100%;
+    animation: grassSway 3s ease-in-out infinite alternate;
+}
+
+.wood-plank .pin-dot {
+    position: absolute;
+    top: -9px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #e5b74a;
+    border: 2px solid #5c3d22;
+}
+
+/* Segmented Slide Track */
+.slide-track {
+    position: absolute;
+    left: 8px;
+    right: 8px;
+    bottom: 3px;
+    height: 4px;
+    display: flex;
+    gap: 3px;
+    z-index: 25;
+    pointer-events: none;
+}
+
+.slide-seg {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.45);
+    border-radius: 3px;
+    transition: background 0.3s;
+}
+
+.slide-seg.done {
+    background: #fff;
+}
+
+.slide-seg.active {
+    background: #ea975b;
+}
+
+/* Interactive Quiz / Spin Wheel */
+.quiz-opt {
+    background: #fff;
+    border: 3px solid #bfa084;
+    border-radius: 14px;
+    padding: 15px 18px;
+    text-align: left;
+    font-weight: 800;
+    font-size: 17px;
+    color: #2b2927;
+    transition: transform .14s, border-color .14s;
+}
+
+.quiz-opt:hover:not(:disabled) {
+    border-color: #2b7a8c;
+    transform: translateY(-2px);
+}
+
+.quiz-opt.correct-ans {
+    background: #d6f4df;
+    border-color: #2a854b;
+}
+
+.wheel-svg {
+    width: 310px;
+    height: 310px;
+    border-radius: 50%;
+    border: 6px solid #5b3a24;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .18);
+    transition: transform 3.3s cubic-bezier(0.17, 0.89, 0.24, 1);
+}
+
+.fb-ok {
+    color: #1b733e;
+    font-weight: 800;
+}
+
+.fb-no {
+    color: #b83327;
+    font-weight: 800;
+}
+
+.cap-wrap {
+    position: fixed;
+    bottom: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    background: rgba(45, 31, 20, 0.93);
+    color: #fff8eb;
+    padding: 7px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    max-width: 90vw;
+    text-align: center;
+}
+
+.hidden {
+    display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .live-layer {
+        display: none;
+    }
+}
